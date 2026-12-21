@@ -32,26 +32,6 @@ python run.py --check    # только проверка (код возврат�
 
 Что проверяет `run.py`: `quantity × unitPriceKopecks = lineTotalKopecks` для каждой позиции; сумма позиций равна `totalKopecks` (13 178 600 коп. = 131 786,00 ₽); `processedCount` совпадает с числом `matched`; у `pending`-позиции все цены, SKU и срок равны `null`; PDF существует и имеет сигнатуру `%PDF-`.
 
-## Публикация на GitHub Pages
-
-1. Создайте репозиторий на GitHub (например, `buyer-portal`), публичный — или приватный, если у вашего тарифа Pages работает для приватных.
-2. В папке проекта:
-   ```bash
-   git init
-   git add .
-   git commit -m "Кабинет покупателя: прототип"
-   git branch -M main
-   git remote add origin https://github.com/<логин>/buyer-portal.git
-   git push -u origin main
-   ```
-3. На GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, папка `/ (root)` → Save**.
-4. Через 1–2 минуты сайт откроется по `https://<логин>.github.io/buyer-portal/` (HTTPS, без входа в аккаунт).
-5. Доступ проверяющему: **Settings → Collaborators → Add people** (для приватного репозитория) или оставьте репозиторий публичным.
-
-Все пути в приложении относительные (`data/order.json`, `assets/...`), поэтому оно работает и в подпапке Pages. Альтернатива — Vercel/Netlify: импортировать репозиторий, Framework Preset — *Other*, build command пустой, output directory — корень.
-
-> Поле `invoice.url` в `order.json` содержит абсолютный путь `/materials/invoice-demo.pdf`; на Pages с подпапкой он бы не открылся, поэтому приложение собирает ссылку из `invoice.filename` → `assets/invoice-demo.pdf`.
-
 ## Модель статусов
 
 Две независимые оси — так покупатель не путает «нас обрабатывают» и «мы заплатили».
